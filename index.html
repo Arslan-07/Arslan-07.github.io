@@ -1,485 +1,430 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Me</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
-    <style>
-        /* General Styles */
-        body {
-            font-family: Arial, sans-serif;
-            background: none;
-            position: relative;
-            min-height: 100vh;
-            margin: 0;
-            color: #ffffff;
-        }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Arsalan Younis — Software Engineering Graduate, Networking Intern and CCNA Learner. Explore networking labs, projects and technical skills.">
+  <meta name="theme-color" content="#080d19">
+  <title>Arsalan Younis | Network & IT Portfolio</title>
 
-        body::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url(https://i.pinimg.com/736x/12/cd/b6/12cdb66b40c6132edd159dda4c855f91.jpg) no-repeat center center / cover;
-            opacity: 0.3;
-            z-index: -1;
-        }
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        h1,
-        h2,
-        p {
-            line-height: 1.5;
-        }
-
-        /* Navbar Styles */
-        .navbar {
-            background: rgba(58, 54, 54, 0.32);
-            border-radius: 16px;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-            backdrop-filter: blur(8.2px);
-            -webkit-backdrop-filter: blur(8.2px);
-            border: 1px solid rgba(58, 54, 54, 0.42);
-        }
-
-        .navbar-brand {
-            color: #ffffff;
-            border: 2px solid #ffffff;
-            border-radius: 50%;
-            padding: 5px 10px;
-            font-size: 1.2rem;
-            transition: transform 0.3s ease-in-out;
-        }
-
-        .navbar-brand:hover {
-            transform: scale(1.1);
-        }
-
-        .navbar-nav .nav-link {
-            color: #ffffff;
-            transition: color 0.3s ease;
-        }
-
-        .navbar-nav .nav-link:hover,
-        .navbar-nav .nav-link.active {
-            color: blue;
-        }
-
-        /* Button Styles */
-        .btn-primary {
-            animation: pulse 2s infinite;
-        }
-
-        .btn:hover {
-            background-color: #007bff;
-            color: #ffffff;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        }
-
-        @keyframes pulse {
-
-            0%,
-            100% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.1);
-            }
-        }
-
-        /* Image Styles */
-        img {
-            transition: transform 0.3s ease;
-            border-radius: 10px;
-        }
-
-        img:hover {
-            transform: scale(1.05);
-        }
-
-        /* Progress Bar Styles */
-        .progress {
-            background-color: #2c2c2c;
-            border-radius: 10px;
-        }
-
-        .progress-bar {
-            background-color: #007bff;
-        }
-
-        /* Footer Styles */
-        footer {
-            background-color: #000;
-            color: #fff;
-            padding: 20px 0;
-        }
-
-        footer .btn-outline-primary {
-            font-size: 1.5rem;
-            border-radius: 50%;
-            transition: all 0.3s ease;
-        }
-
-        footer .btn-outline-primary:hover {
-            background-color: #007bff;
-            color: #fff;
-        }
-
-        footer p {
-            margin-bottom: 5px;
-        }
-
-        /* Responsiveness */
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2rem;
-            }
-
-            .col-md-6 {
-                margin-bottom: 20px;
-            }
-        }
-    </style>
+  <style>
+    :root {
+      --bg: #080d19;
+      --bg-soft: #0d1525;
+      --panel: rgba(17, 29, 49, .78);
+      --panel-solid: #111d31;
+      --text: #eef5ff;
+      --muted: #9aabc2;
+      --line: rgba(165, 190, 224, .13);
+      --cyan: #43d9f5;
+      --blue: #5c8dff;
+      --green: #68e0b2;
+      --radius: 22px;
+      --shadow: 0 24px 80px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(ellipse at 15% 8%, rgba(34, 111, 173, .16), transparent 35%),
+        radial-gradient(ellipse at 88% 25%, rgba(79, 70, 229, .12), transparent 30%),
+        var(--bg);
+      font-family: "DM Sans", sans-serif; overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .15;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
+    }
+    a { text-decoration: none; }
+    .text-gradient { background: linear-gradient(100deg, #f4fbff 8%, var(--cyan) 55%, #91a9ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .navbar {
+      background: rgba(8, 13, 25, .78); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line); transition: box-shadow .25s, background .25s;
+    }
+    .navbar.scrolled { box-shadow: 0 12px 40px rgba(0,0,0,.25); background: rgba(8,13,25,.94); }
+    .navbar-brand { color: var(--text); font: 700 1.25rem "Space Grotesk", sans-serif; letter-spacing: -.06em; }
+    .navbar-brand span { color: var(--cyan); }
+    .navbar .nav-link { color: #aebbd0; font-size: .91rem; font-weight: 600; padding: .7rem .85rem !important; transition: color .2s; }
+    .navbar .nav-link:hover, .navbar .nav-link.active { color: var(--cyan); }
+    .navbar-toggler { border-color: var(--line); box-shadow: none !important; }
+    .navbar-toggler-icon { filter: invert(1); }
+    .btn-glow {
+      color: #05111d; background: linear-gradient(110deg, var(--cyan), #91eaff);
+      border: 0; border-radius: 999px; padding: 12px 21px; font-weight: 800;
+      box-shadow: 0 8px 28px rgba(67,217,245,.18); transition: transform .2s, box-shadow .2s;
+    }
+    .btn-glow:hover { color: #05111d; transform: translateY(-3px); box-shadow: 0 12px 35px rgba(67,217,245,.3); }
+    .btn-outline-light-custom { border: 1px solid rgba(190,211,239,.24); color: var(--text); border-radius: 999px; padding: 11px 20px; font-weight: 700; }
+    .btn-outline-light-custom:hover { border-color: var(--cyan); color: var(--cyan); background: rgba(67,217,245,.06); }
+    .hero { min-height: 94vh; display: flex; align-items: center; padding: 135px 0 90px; position: relative; }
+    .hero-orb { position: absolute; border-radius: 50%; filter: blur(1px); pointer-events: none; }
+    .orb-one { width: 420px; height: 420px; right: -100px; top: 10%; background: radial-gradient(circle, rgba(34,211,238,.15), transparent 68%); }
+    .orb-two { width: 320px; height: 320px; left: -150px; bottom: 0; background: radial-gradient(circle, rgba(91,116,255,.13), transparent 70%); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 8px 13px; border: 1px solid rgba(67,217,245,.2); background: rgba(67,217,245,.06); border-radius: 999px; color: #9beeff; font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow-dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; box-shadow: 0 0 0 5px rgba(104,224,178,.1); }
+    .hero h1 { font: 700 clamp(3rem, 7vw, 5.7rem)/1.02 "Space Grotesk", sans-serif; letter-spacing: -.075em; margin: 25px 0 18px; }
+    .hero-role { color: #d5e3f6; font-size: clamp(1.03rem, 2vw, 1.24rem); font-weight: 600; }
+    .hero-copy { color: var(--muted); font-size: 1.06rem; max-width: 650px; line-height: 1.85; margin: 19px 0 30px; }
+    .hero-socials a { display: inline-grid; place-items: center; width: 42px; height: 42px; color: #b7c8dd; border: 1px solid var(--line); border-radius: 50%; margin-right: 8px; transition: .2s; }
+    .hero-socials a:hover { color: var(--cyan); border-color: var(--cyan); transform: translateY(-3px); }
+    .profile-shell { max-width: 390px; margin: auto; position: relative; }
+    .profile-card { position: relative; padding: 30px; border: 1px solid rgba(151,190,228,.2); border-radius: 30px; background: linear-gradient(145deg, rgba(25,43,68,.9), rgba(10,19,34,.9)); box-shadow: var(--shadow); overflow: hidden; }
+    .profile-card::before { content: ""; position: absolute; width: 230px; height: 230px; right: -90px; top: -100px; border-radius: 50%; background: rgba(67,217,245,.12); filter: blur(3px); }
+    .profile-top { display: flex; justify-content: space-between; align-items: center; position: relative; }
+    .profile-monogram { width: 94px; height: 94px; display: grid; place-items: center; border-radius: 27px; color: #061521; font: 700 2rem "Space Grotesk", sans-serif; background: linear-gradient(135deg, #9af0ff, #4c9dff); box-shadow: 0 15px 40px rgba(67,217,245,.2); }
+    .mini-label { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; }
+    .profile-card h2 { font: 700 1.5rem "Space Grotesk", sans-serif; margin: 26px 0 4px; }
+    .profile-card p { color: var(--muted); margin: 0; }
+    .profile-divider { border-color: var(--line); margin: 24px 0; }
+    .profile-stat { display: flex; align-items: center; gap: 12px; margin: 13px 0; color: #dce8f8; font-size: .9rem; }
+    .profile-stat i { color: var(--cyan); font-size: 1.05rem; width: 20px; }
+    .floating-chip { position: absolute; z-index: 2; padding: 10px 14px; background: #152842; border: 1px solid rgba(67,217,245,.25); border-radius: 14px; color: #dff9ff; font-size: .8rem; font-weight: 700; box-shadow: 0 12px 30px rgba(0,0,0,.25); animation: float 5s ease-in-out infinite; }
+    .chip-a { top: 13%; left: -50px; } .chip-b { bottom: 12%; right: -38px; animation-delay: -2.5s; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .section { padding: 100px 0; position: relative; }
+    .section-alt { background: linear-gradient(180deg, transparent, rgba(17,29,49,.42), transparent); }
+    .section-kicker { color: var(--cyan); font-size: .78rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+    .section-title { font: 700 clamp(2.1rem, 4.5vw, 3.25rem)/1.12 "Space Grotesk", sans-serif; letter-spacing: -.06em; margin: 12px 0 14px; }
+    .section-lead { max-width: 700px; color: var(--muted); line-height: 1.85; }
+    .glass-card { height: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, rgba(19,34,56,.82), rgba(12,21,37,.78)); padding: 27px; transition: transform .25s, border-color .25s, box-shadow .25s; }
+    .glass-card:hover { transform: translateY(-7px); border-color: rgba(67,217,245,.38); box-shadow: 0 20px 50px rgba(0,0,0,.2); }
+    .icon-box { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: linear-gradient(145deg, rgba(67,217,245,.18), rgba(92,141,255,.12)); color: var(--cyan); font-size: 1.3rem; margin-bottom: 20px; }
+    .glass-card h3 { font: 700 1.15rem "Space Grotesk", sans-serif; margin-bottom: 10px; }
+    .glass-card p { color: var(--muted); font-size: .94rem; line-height: 1.8; margin-bottom: 0; }
+    .about-copy p { color: var(--muted); line-height: 1.9; }
+    .detail-list { border: 1px solid var(--line); background: rgba(17,29,49,.55); border-radius: var(--radius); padding: 22px 25px; }
+    .detail-row { display: flex; justify-content: space-between; gap: 15px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: .91rem; }
+    .detail-row:last-child { border: 0; }
+    .detail-row span:first-child { color: var(--muted); }
+    .detail-row span:last-child { text-align: right; font-weight: 700; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .skill-tag { padding: 7px 12px; border: 1px solid rgba(67,217,245,.17); border-radius: 999px; background: rgba(67,217,245,.055); color: #c9f5ff; font-size: .78rem; font-weight: 600; }
+    .project-card { display: flex; flex-direction: column; min-height: 100%; }
+    .project-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 21px; }
+    .project-number { color: rgba(156,181,213,.4); font: 700 1.7rem "Space Grotesk", sans-serif; }
+    .project-link { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 22px; color: var(--cyan); font-weight: 800; font-size: .88rem; }
+    .project-link:hover { color: #b3f5ff; }
+    .timeline { position: relative; padding-left: 25px; }
+    .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(var(--cyan), rgba(67,217,245,.05)); }
+    .timeline-item { position: relative; padding: 0 0 30px 25px; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before { content: ""; position: absolute; left: -24px; top: 7px; width: 13px; height: 13px; border-radius: 50%; background: var(--cyan); border: 3px solid #102238; box-shadow: 0 0 0 4px rgba(67,217,245,.12); }
+    .timeline-date { color: var(--cyan); font-size: .82rem; font-weight: 800; letter-spacing: .04em; }
+    .timeline-item h3 { font: 700 1.15rem "Space Grotesk", sans-serif; margin: 7px 0; }
+    .timeline-item p { color: var(--muted); line-height: 1.8; margin: 0; }
+    .note-box { border-left: 3px solid var(--cyan); background: rgba(67,217,245,.06); border-radius: 0 14px 14px 0; color: var(--muted); padding: 16px 19px; font-size: .88rem; line-height: 1.75; }
+    .contact-wrap { position: relative; overflow: hidden; border: 1px solid rgba(67,217,245,.23); border-radius: 30px; padding: clamp(28px, 5vw, 55px); background: radial-gradient(circle at 90% 10%, rgba(67,217,245,.13), transparent 30%), linear-gradient(120deg, rgba(20,43,68,.95), rgba(12,22,39,.95)); box-shadow: var(--shadow); }
+    .contact-wrap h2 { font: 700 clamp(2rem, 4vw, 3rem) "Space Grotesk", sans-serif; letter-spacing: -.055em; }
+    .contact-wrap p { color: var(--muted); max-width: 570px; }
+    .social-btn { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 13px; padding: 12px 16px; color: var(--text); font-weight: 700; transition: .2s; }
+    .social-btn:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-3px); }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: #8294ad; font-size: .85rem; }
+    .back-top { position: fixed; right: 22px; bottom: 22px; z-index: 10; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: #061521; background: var(--cyan); box-shadow: 0 8px 25px rgba(67,217,245,.22); opacity: 0; visibility: hidden; transform: translateY(10px); transition: .25s; }
+    .back-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .delay-1 { transition-delay: .1s; } .delay-2 { transition-delay: .2s; } .delay-3 { transition-delay: .3s; }
+    @media (max-width: 991.98px) {
+      .hero { min-height: auto; padding-top: 125px; }
+      .profile-shell { margin-top: 25px; }
+      .chip-a { left: -15px; } .chip-b { right: -10px; }
+      .section { padding: 80px 0; }
+    }
+    @media (max-width: 575.98px) {
+      .hero { padding: 112px 0 65px; }
+      .hero h1 { font-size: clamp(2.75rem, 14vw, 4rem); }
+      .profile-card { padding: 24px; }
+      .floating-chip { font-size: .7rem; }
+      .chip-a { top: -18px; } .chip-b { bottom: -17px; }
+      .section { padding: 70px 0; }
+      .detail-row { flex-direction: column; gap: 3px; }
+      .detail-row span:last-child { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-smooth-scroll="true" tabindex="0">
 
-<body class="bg-black text-white">
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
-        <div class="container">
-            <a class="navbar-brand fw-bold" href="#">AYK</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link active fw-bold" href="index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link fw-bold" href="about.html">About</a></li>
-                    <li class="nav-item"><a class="nav-link fw-bold" href="services.html">Services</a></li>
-                    <li class="nav-item"><a class="nav-link fw-bold" href="portfolio.html">Portfolio</a></li>
-                    <li class="nav-item"><a class="nav-link fw-bold" href="contact.html">Contact</a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+  <nav id="mainNav" class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">ARSALAN<span>.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent" aria-controls="navContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navContent">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-glow btn-sm mt-2 mt-lg-0" href="#contact">Let's Connect <i class="bi bi-arrow-up-right ms-1"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
 
-    <!-- Hero Section -->
-    <section class="hero-section d-flex align-items-center text-white py-5" style="min-height: 100vh;">
-        <div class="container">
-            <div class="row align-items-center">
-                <!-- Text Content -->
-                <div class="col-md-6 text-center text-md-start">
-                    <h1 class="display-4 fw-bold">Welcome to My Portfolio</h1>
-                    <p class="lead mt-3">Hi, I'm <strong>Arslan Younis</strong>, a passionate Frontend Developer
-                        creating visually appealing and user-friendly websites.</p>
-                    <div class="mt-4">
-                        <a href="#about" class="btn btn-primary px-4 py-2">Learn More</a>
-                        <a href="#contact" class="btn btn-outline-primary px-4 py-2 ms-2">Contact Me</a>
-                    </div>
-                </div>
-                <!-- Image -->
-                <div class="col-md-6 text-center">
-                    <img src="img.jpg" alt="Hero Image" class="img-fluid rounded shadow-lg w-75"
-                        style="max-width: 100%; height: auto;">
-                </div>
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+      <div class="container position-relative">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <div class="eyebrow reveal"><span class="eyebrow-dot"></span> Networking &amp; IT Infrastructure</div>
+            <h1 class="reveal delay-1">Building my path in <span class="text-gradient">Network Engineering.</span></h1>
+            <p class="hero-role reveal delay-2">Arsalan Younis <span class="text-secondary">/</span> Software Engineering Graduate · Networking Intern · CCNA Learner</p>
+            <p class="hero-copy reveal delay-2">I’m developing practical skills in computer networking and IT infrastructure, backed by a software engineering foundation. I enjoy turning concepts into working labs, verifying configurations and documenting what I learn.</p>
+            <div class="d-flex flex-wrap gap-3 reveal delay-3">
+              <a class="btn btn-glow" href="#projects">Explore My Work <i class="bi bi-arrow-up-right ms-1"></i></a>
+              <a class="btn btn-outline-light-custom" href="#about">Discover My Journey</a>
             </div>
+            <div class="hero-socials mt-4 reveal delay-3">
+              <a href="https://github.com/Arslan-07" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bi bi-github"></i></a>
+              <a href="https://www.linkedin.com/in/arsalan-younis/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-5 reveal delay-2">
+            <div class="profile-shell">
+              <div class="floating-chip chip-a"><i class="bi bi-router me-1"></i> Network Labs</div>
+              <div class="floating-chip chip-b"><i class="bi bi-terminal me-1"></i> Learn · Configure · Verify</div>
+              <div class="profile-card">
+                <div class="profile-top">
+                  <div class="profile-monogram">AY</div>
+                  <span class="mini-label">Personal Portfolio<br>2026</span>
+                </div>
+                <h2>Arsalan Younis</h2>
+                <p>Network Engineering · IT Infrastructure</p>
+                <hr class="profile-divider">
+                <div class="profile-stat"><i class="bi bi-mortarboard"></i><span>BS Software Engineering</span></div>
+                <div class="profile-stat"><i class="bi bi-diagram-3"></i><span>Networking &amp; Cisco Labs</span></div>
+                <div class="profile-stat"><i class="bi bi-geo-alt"></i><span>Pakistan</span></div>
+                <div class="profile-stat"><i class="bi bi-code-slash"></i><span>Technology &amp; Continuous Learning</span></div>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <hr class="custom-hr">
-
-    <!-- About Section -->
-    <section class="container text-white py-5">
-        <h1 class="text-center fw-bold mb-4">About Me</h1>
-        <div class="row align-items-center">
-            <div class="col-md-6">
-                <p>Hello! I'm <strong>Arslan Younis</strong>, a passionate Frontend Developer with a knack for creating
-                    visually appealing, user-friendly websites. My goal is to transform ideas into functional designs
-                    that engage users and deliver excellent user experiences.</p>
-                <p>With expertise in <strong>HTML, CSS, JavaScript, and React</strong>, I specialize in building
-                    responsive, modern, and accessible web applications.</p>
-                <a href="img.jpg" class="btn btn-primary px-4 py-2">Download CV</a>
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-6 reveal">
+            <div class="section-kicker">01 / About me</div>
+            <h2 class="section-title">From software engineering to <span class="text-gradient">networking.</span></h2>
+            <div class="about-copy">
+              <p>I hold a Bachelor's degree in Software Engineering from the University of Kotli AJ&amp;K. My professional direction is focused on computer networking, network infrastructure and IT operations.</p>
+              <p>I am strengthening my understanding of IPv4 addressing, subnetting, switching, routing, VLANs and network services. Through Cisco Packet Tracer, I build network topologies, practise configurations and document verification results.</p>
+              <p>My learning approach is practical and structured: understand the concept, configure it, verify the result, troubleshoot issues and document the outcome.</p>
             </div>
-            <div class="col-md-6 text-center">
-                <img src="img.jpg" class="img-fluid rounded shadow w-75" alt="Arslan Younis - Frontend Developer">
+          </div>
+          <div class="col-lg-6 reveal delay-2">
+            <div class="detail-list">
+              <div class="detail-row"><span>Education</span><span>BS Software Engineering</span></div>
+              <div class="detail-row"><span>University</span><span>University of Kotli AJ&amp;K</span></div>
+              <div class="detail-row"><span>Current focus</span><span>Network Engineering</span></div>
+              <div class="detail-row"><span>Location</span><span>Pakistan</span></div>
+              <div class="detail-row"><span>Learning path</span><span>CCNA &amp; Practical Labs</span></div>
+              <div class="detail-row"><span>Core approach</span><span>Hands-on learning</span></div>
             </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- Skills Section -->
-    <section class="container py-3 text-white">
-        <h2 class="text-center fw-bold mb-4">My Skills</h2>
-        <div class="row">
-            <div class="col-md-6">
-                <p>HTML/CSS</p>
-                <div class="progress mb-3">
-                    <div class="progress-bar" role="progressbar" style="width: 90%;">90%</div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <p>JavaScript</p>
-                <div class="progress mb-3">
-                    <div class="progress-bar" role="progressbar" style="width: 50%;">50%</div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <p>React</p>
-                <div class="progress mb-3">
-                    <div class="progress-bar" role="progressbar" style="width: 50%;">50%</div>
-                </div>
-            </div>
-            <div class="col-md-6">
-                <p>Bootstrap</p>
-                <div class="progress mb-3">
-                    <div class="progress-bar" role="progressbar" style="width: 85%;">85%</div>
-                </div>
-            </div>
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <div class="section-kicker">02 / Technical toolkit</div>
+          <h2 class="section-title">Skills I'm <span class="text-gradient">building on.</span></h2>
+          <p class="section-lead mx-auto">A developing toolkit across networking, IT tools and software development. The focus is on building strong fundamentals through consistent practice.</p>
         </div>
-    </section>
-    <hr class="custom-hr">
-
-    <!-- Services Section -->
-    <section id="services" class="container py-5 mt-5 text-white">
-        <h2 class="text-center fw-bold mb-4">My Services</h2>
-        <div class="row text-center">
-            <!-- Service 1 -->
-            <div class="col-md-4 mb-4">
-                <div class="card bg-dark text-white border-0 shadow">
-                    <div class="card-body">
-                        <i class="bx bx-code-alt service-icon text-primary mb-3" style="font-size: 3rem;"></i>
-                        <h5 class="card-title service-title fw-bold">Web Development</h5>
-                        <p class="card-text service-description">I create responsive, modern, and user-friendly websites
-                            tailored to your needs using the latest technologies like HTML, CSS, JavaScript, and React.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Service 2 -->
-            <div class="col-md-4 mb-4">
-                <div class="card bg-dark text-white border-0 shadow">
-                    <div class="card-body">
-                        <i class="bx bxs-paint service-icon text-primary mb-3" style="font-size: 3rem;"></i>
-                        <h5 class="card-title service-title fw-bold">UI/UX Design</h5>
-                        <p class="card-text service-description">Designing visually stunning and intuitive interfaces to
-                            enhance the user experience and ensure usability across all devices.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Service 3 -->
-            <div class="col-md-4 mb-4">
-                <div class="card bg-dark text-white border-0 shadow">
-                    <div class="card-body">
-                        <i class="bx bx-mobile-alt service-icon text-primary mb-3" style="font-size: 3rem;"></i>
-                        <h5 class="card-title service-title fw-bold">Responsive Design</h5>
-                        <p class="card-text service-description">Ensuring your website looks and performs beautifully
-                            across all screen sizes, from mobile devices to desktops.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Service 4 -->
-            <div class="col-md-4 mb-4">
-                <div class="card bg-dark text-white border-0 shadow">
-                    <div class="card-body">
-                        <i class="bx bx-cog service-icon text-primary mb-3" style="font-size: 3rem;"></i>
-                        <h5 class="card-title service-title fw-bold">Website Optimization</h5>
-                        <p class="card-text service-description">Optimizing your website’s speed and performance by
-                            minimizing load times, ensuring fast, smooth user experiences.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Service 5 -->
-            <div class="col-md-4 mb-4">
-                <div class="card bg-dark text-white border-0 shadow">
-                    <div class="card-body">
-                        <i class="bx bx-search-alt service-icon text-primary mb-3" style="font-size: 3rem;"></i>
-                        <h5 class="card-title service-title fw-bold">SEO Services</h5>
-                        <p class="card-text service-description">Implementing effective SEO strategies to increase your
-                            website’s visibility on search engines and drive more organic traffic.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Service 6 -->
-            <div class="col-md-4 mb-4">
-                <div class="card bg-dark text-white border-0 shadow">
-                    <div class="card-body">
-                        <i class="bx bx-podcast service-icon text-primary mb-3" style="font-size: 3rem;"></i>
-                        <h5 class="card-title service-title fw-bold">Web Maintenance</h5>
-                        <p class="card-text service-description">Providing ongoing website maintenance services to
-                            ensure your website is up-to-date, secure, and performing at its best.</p>
-                    </div>
-                </div>
-            </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4 reveal"><div class="glass-card">
+            <div class="icon-box"><i class="bi bi-diagram-3"></i></div><h3>Computer Networking</h3>
+            <p>Core networking concepts and Cisco technologies studied through theory and practical exercises.</p>
+            <div class="skill-tags"><span class="skill-tag">IPv4 Addressing</span><span class="skill-tag">Subnetting</span><span class="skill-tag">Switching</span><span class="skill-tag">Routing</span><span class="skill-tag">VLANs</span><span class="skill-tag">DHCP</span></div>
+          </div></div>
+          <div class="col-md-6 col-lg-4 reveal delay-1"><div class="glass-card">
+            <div class="icon-box"><i class="bi bi-hdd-network"></i></div><h3>Networking Tools</h3>
+            <p>Tools for designing, simulating, testing and documenting network practice.</p>
+            <div class="skill-tags"><span class="skill-tag">Cisco Packet Tracer</span><span class="skill-tag">Wireshark</span><span class="skill-tag">Draw.io</span><span class="skill-tag">GitHub</span></div>
+          </div></div>
+          <div class="col-md-6 col-lg-4 reveal delay-2"><div class="glass-card">
+            <div class="icon-box"><i class="bi bi-code-slash"></i></div><h3>Web &amp; Programming</h3>
+            <p>Software engineering foundation with academic and practice experience in web technologies.</p>
+            <div class="skill-tags"><span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">Bootstrap 5</span><span class="skill-tag">Python Basics</span><span class="skill-tag">Django</span></div>
+          </div></div>
+          <div class="col-md-6 col-lg-4 reveal"><div class="glass-card">
+            <div class="icon-box"><i class="bi bi-file-earmark-bar-graph"></i></div><h3>Documentation</h3>
+            <p>Creating structured notes, technical reports, diagrams and project documentation.</p>
+            <div class="skill-tags"><span class="skill-tag">MS Word</span><span class="skill-tag">Excel</span><span class="skill-tag">PowerPoint</span><span class="skill-tag">Technical Notes</span></div>
+          </div></div>
+          <div class="col-md-6 col-lg-4 reveal delay-1"><div class="glass-card">
+            <div class="icon-box"><i class="bi bi-tools"></i></div><h3>Lab Workflow</h3>
+            <p>A repeatable process for developing configuration confidence and troubleshooting habits.</p>
+            <div class="skill-tags"><span class="skill-tag">Plan</span><span class="skill-tag">Configure</span><span class="skill-tag">Verify</span><span class="skill-tag">Troubleshoot</span><span class="skill-tag">Document</span></div>
+          </div></div>
+          <div class="col-md-6 col-lg-4 reveal delay-2"><div class="glass-card">
+            <div class="icon-box"><i class="bi bi-lightbulb"></i></div><h3>Professional Skills</h3>
+            <p>Growing through curiosity, independent learning, structured problem-solving and collaboration.</p>
+            <div class="skill-tags"><span class="skill-tag">Problem Solving</span><span class="skill-tag">Self-Learning</span><span class="skill-tag">Research</span><span class="skill-tag">Teamwork</span></div>
+          </div></div>
         </div>
-    </section>
-    <hr class="custom-hr">
-
-    <!-- Portfolio Section -->
-    <section class="container py-5 text-white mt-3" id="portfolio">
-        <h1 class="text-center fw-bold mb-4">My Portfolio</h1>
-        <div class="row">
-            <!-- Project 1 -->
-            <div class="col-md-4 mb-4">
-                <div class="card bg-dark text-white border-0 shadow">
-                    <img src="https://mlpma8bvuhmo.i.optimole.com/w:auto/h:auto/q:mauto/ig:avif/https://xactmind.com/wp-content/uploads/2024/02/xactmind_logo_mockup.jpg"
-                        class="card-img-top" alt="Xact Mind" style="height: 250px; object-fit: cover;">
-                    <div class="card-body">
-                        <h5 class="card-title fw-bold">Xact Mind</h5>
-                        <p class="card-text">Xact Mind project.</p>
-                        <a href="https://example.com" class="btn btn-outline-primary">View Project</a>
-                    </div>
-                </div>
-            </div>
-            <!-- Project 2 -->
-            <div class="col-md-4 mb-4">
-                <div class="card bg-dark text-white border-0 shadow">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQB1mINWGheDgvyI3sV-UAXOgX__B3CPm3QSg&s"
-                        class="card-img-top" alt="Logicexer" style="height: 250px; object-fit: cover;">
-                    <div class="card-body">
-                        <h5 class="card-title fw-bold">Logicexer</h5>
-                        <p class="card-text">Logicexer project</p>
-                        <a href="https://example.com" class="btn btn-outline-primary">View Project</a>
-                    </div>
-                </div>
-            </div>
-            <!-- Project 3 -->
-            <div class="col-md-4 mb-4">
-                <div class="card bg-dark text-white border-0 shadow">
-                    <img src="https://cdn.pixabay.com/photo/2024/05/26/10/15/bird-8788491_640.jpg" class="card-img-top"
-                        alt="A Natural Pictures" style="height: 250px; object-fit: cover;">
-                    <div class="card-body">
-                        <h5 class="card-title fw-bold">Natural Pictures</h5>
-                        <p class="card-text">Natural Pictures project.</p>
-                        <a href="https://example.com" class="btn btn-outline-primary">View Project</a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Project 4 -->
-            <div class="col-md-4 mb-4">
-                <div class="card bg-dark text-white border-0 shadow">
-                    <img src="data:image/png;base64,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"
-                        class="card-img-top" alt="Pinterest" style="height: 250px; object-fit: cover;">
-                    <div class="card-body">
-                        <h5 class="card-title fw-bold">Pinterest</h5>
-                        <p class="card-text">Pinterest project</p>
-                        <a href="https://example.com" class="btn btn-outline-primary">View Project</a>
-                    </div>
-                </div>
-            </div>
-            <!-- Project 5 -->
-            <div class="col-md-4 mb-4">
-                <div class="card bg-dark text-white border-0 shadow">
-                    <img src="https://scontent.fisb3-3.fna.fbcdn.net/v/t39.30808-6/309910435_1124761311465804_816401331168127029_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=a5f93a&_nc_eui2=AeHpx3d93wn5jm9LM79K-4pkVwrMDHjHywdXCswMeMfLBxbh1zikaRZ6zNTcHvMO1f8xupuEI7CQkIaPanIA3gQl&_nc_ohc=HeuuwYJsN28Q7kNvgHwbr47&_nc_zt=23&_nc_ht=scontent.fisb3-3.fna&_nc_gid=AA3gW_hRHLYHlzzYxy7_x42&oh=00_AYBPeML-rYclVvpEoJXa-DCO7RnKRwPpSs6OeXTfCb6APg&oe=67511E4D"
-                        class="card-img-top" alt="My Portfolio" style="height: 250px; object-fit: cover;">
-                    <div class="card-body">
-                        <h5 class="card-title fw-bold">My Portfolio</h5>
-                        <p class="card-text">My portfolio project</p>
-                        <a href="https://example.com" class="btn btn-outline-primary">View Project</a>
-                    </div>
-                </div>
-            </div>
-            <!-- Project 6 -->
-            <div class="col-md-4 mb-4">
-                <div class="card bg-dark text-white border-0 shadow">
-                    <img src="https://admission.com.pk/wp-content/uploads/2020/04/268560_6754026_updates.jpg"
-                        class="card-img-top" alt="University of Kotli AJ&K" style="height: 250px; object-fit: cover;">
-                    <div class="card-body">
-                        <h5 class="card-title fw-bold">University of Kotli AJ&K</h5>
-                        <p class="card-text">University of Kotli AJ&K.</p>
-                        <a href="https://example.com" class="btn btn-outline-primary">View Project</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    <hr class="custom-hr">
-
-    <!-- Contact Section -->
-    <section id="contact" class="container py-5 text-white mt-5">
-        <h2 class="text-center fw-bold mb-4">Contact Me</h2>
-        <div class="row">
-            <!-- Contact Form -->
-            <div class="col-md-6">
-                <h3 class="fw-bold">Get in Touch</h3>
-                <form action="mailto:arslansardar472@gmail.com" method="POST" enctype="text/plain">
-                    <div class="mb-3">
-                        <label for="name" class="form-label">Full Name</label>
-                        <input type="text" class="form-control" id="name" name="name" required
-                            placeholder="Enter your full name">
-                    </div>
-                    <div class="mb-3">
-                        <label for="email" class="form-label">Email Address</label>
-                        <input type="email" class="form-control" id="email" name="email" required
-                            placeholder="Enter your email address">
-                    </div>
-                    <div class="mb-3">
-                        <label for="message" class="form-label">Message</label>
-                        <textarea class="form-control" id="message" name="message" rows="4" required
-                            placeholder="Your message..."></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Send Message</button>
-                </form>
-            </div>
-
-            <!-- Social Media Links -->
-            <div class="col-md-6">
-                <h3 class="fw-bold">Connect with Me</h3>
-                <div class="d-flex gap-3 mt-3">
-                    <a href="https://www.facebook.com/ArslanYouniskhan" class="btn btn-outline-primary rounded-circle"
-                        data-bs-toggle="tooltip" title="Facebook">
-                        <i class="bx bxl-facebook"></i>
-                    </a>
-                    <a href="https://www.instagram.com/arslan_younis_khan"
-                        class="btn btn-outline-primary rounded-circle" data-bs-toggle="tooltip" title="Instagram">
-                        <i class="bx bxl-instagram"></i>
-                    </a>
-                    <a href="https://wa.me/+923413455547" class="btn btn-outline-primary rounded-circle"
-                        data-bs-toggle="tooltip" title="WhatsApp">
-                        <i class="bx bxl-whatsapp"></i>
-                    </a>
-                    <a href="https://github.com/ArslanYounis" class="btn btn-outline-primary rounded-circle"
-                        data-bs-toggle="tooltip" title="GitHub">
-                        <i class="bx bxl-github"></i>
-                    </a>
-                </div>
-
-                <!-- Contact Information -->
-                <p class="mt-5">
-                    <i class="bx bx-phone"></i> <strong>+92 341 3455547</strong>
-                </p>
-            </div>
-        </div>
+      </div>
     </section>
 
-
-    <!-- Footer -->
-    <footer class="text-center">
-        <p><i class="bx bx-phone"></i> +92 341 3455547</p>
-        <div class="d-flex justify-content-center gap-3 mb-3">
-            <a href="https://www.facebook.com/ArslanYouniskhan" class="btn btn-outline-primary" data-bs-toggle="tooltip"
-                title="Facebook"><i class="bx bxl-facebook"></i></a>
-            <a href="https://www.instagram.com/arslan_younis_khan" class="btn btn-outline-primary"
-                data-bs-toggle="tooltip" title="Instagram"><i class="bx bxl-instagram"></i></a>
-            <a href="https://wa.me/+923413455547" class="btn btn-outline-primary" data-bs-toggle="tooltip"
-                title="WhatsApp"><i class="bx bxl-whatsapp"></i></a>
-            <a href="https://github" class="btn btn-outline-primary" data-bs-toggle="tooltip" title="GitHub"><i
-                    class="bx bxl-github"></i></a>
+    <section id="projects" class="section section-alt">
+      <div class="container">
+        <div class="text-center mb-5 reveal">
+          <div class="section-kicker">03 / Selected work</div>
+          <h2 class="section-title">Practice, projects &amp; <span class="text-gradient">progress.</span></h2>
+          <p class="section-lead mx-auto">A selection of my practical networking labs and software engineering work. I continue to improve each project with clearer documentation and verification.</p>
         </div>
-        <p>&copy; 2024 Arslan Younis. All rights reserved.</p>
-    </footer>
+        <div class="row g-4">
+          <div class="col-lg-4 reveal"><article class="glass-card project-card">
+            <div class="project-top"><div class="icon-box mb-0"><i class="bi bi-router"></i></div><span class="project-number">01</span></div>
+            <h3>Packet Tracer Lab Portfolio</h3>
+            <p>A growing collection of Cisco Packet Tracer labs covering IPv4 addressing, subnetting, static routing, switching and VLAN configurations, supported by screenshots and notes.</p>
+            <div class="skill-tags"><span class="skill-tag">Cisco Packet Tracer</span><span class="skill-tag">Routing</span><span class="skill-tag">Switching</span></div>
+            <a class="project-link" href="https://github.com/Arslan-07/Packet-Tracer-Lab" target="_blank" rel="noopener noreferrer">Explore repository <i class="bi bi-arrow-up-right"></i></a>
+          </article></div>
+          <div class="col-lg-4 reveal delay-1"><article class="glass-card project-card">
+            <div class="project-top"><div class="icon-box mb-0"><i class="bi bi-window-stack"></i></div><span class="project-number">02</span></div>
+            <h3>XactMind — Frontend Practice</h3>
+            <p>A responsive software and AI company landing-page practice project built with HTML and Bootstrap, published through GitHub Pages.</p>
+            <div class="skill-tags"><span class="skill-tag">HTML5</span><span class="skill-tag">Bootstrap 5</span><span class="skill-tag">Responsive UI</span></div>
+            <a class="project-link" href="https://arslan-07.github.io/xactmind/" target="_blank" rel="noopener noreferrer">View live project <i class="bi bi-arrow-up-right"></i></a>
+          </article></div>
+          <div class="col-lg-4 reveal delay-2"><article class="glass-card project-card">
+            <div class="project-top"><div class="icon-box mb-0"><i class="bi bi-building-check"></i></div><span class="project-number">03</span></div>
+            <h3>House Construction Material Price Prediction</h3>
+            <p>Final-year software engineering project using Flask and machine learning to estimate material quantities and costs from user-provided building details.</p>
+            <div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">Flask</span><span class="skill-tag">Machine Learning</span></div>
+            <span class="project-link text-secondary">Academic project</span>
+          </article></div>
+        </div>
+      </div>
+    </section>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-5 reveal">
+            <div class="section-kicker">04 / Journey so far</div>
+            <h2 class="section-title">Learning with <span class="text-gradient">purpose.</span></h2>
+            <p class="section-lead">My education, training and current exposure are helping me build a foundation for a career in network engineering.</p>
+            <div class="note-box mt-4"><strong class="text-light">Certification note:</strong> CCNA training completion is different from earning Cisco's official CCNA 200-301 certification by passing the exam. I represent my training accurately.</div>
+          </div>
+          <div class="col-lg-7 reveal delay-1">
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-date">OCTOBER 2026 — PRESENT</div>
+                <h3>Networking / IT Department Intern</h3>
+                <p><strong class="text-light">FirstStep Communications</strong><br>Gaining exposure to an IT department environment while strengthening networking knowledge and observing professional workflows.</p>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-date">TRAINING COMPLETED</div>
+                <h3>CCNA Training</h3>
+                <p><strong class="text-light">Corvit Systems, Rawalpindi</strong><br>Completed CCNA training and continued independent study with structured theory and Cisco Packet Tracer practice.</p>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-date">2021 — 2025</div>
+                <h3>BS Software Engineering</h3>
+                <p><strong class="text-light">University of Kotli AJ&amp;K</strong><br>Completed undergraduate studies, including a final-year project on construction material price prediction.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="contact-wrap reveal">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+              <div class="section-kicker mb-3">05 / Get in touch</div>
+              <h2>Good connections build <span class="text-gradient">great networks.</span></h2>
+              <p>Interested in networking, IT infrastructure, technical learning or professional opportunities? Let's connect and exchange ideas.</p>
+            </div>
+            <div class="col-lg-4">
+              <div class="d-flex flex-wrap flex-lg-column gap-3 justify-content-lg-end">
+                <a class="social-btn" href="https://www.linkedin.com/in/arsalan-younis/" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin fs-5"></i> Connect on LinkedIn <i class="bi bi-arrow-up-right ms-auto"></i></a>
+                <a class="social-btn" href="https://github.com/Arslan-07" target="_blank" rel="noopener noreferrer"><i class="bi bi-github fs-5"></i> Explore GitHub <i class="bi bi-arrow-up-right ms-auto"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+      <span>© <span id="currentYear">2026</span> Arsalan Younis. All rights reserved.</span>
+      <span>Designed with <span style="color:var(--cyan)">Bootstrap 5</span> · Built for continuous growth.</span>
+    </div>
+  </footer>
+
+  <a class="back-top" id="backTop" href="#home" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
+
+  <!-- Bootstrap 5 JavaScript -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Current year in footer
+    document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+    // Navbar shadow and back-to-top visibility
+    const navbar = document.querySelector(".navbar");
+    const backTop = document.getElementById("backTop");
+    const onScroll = () => {
+      navbar.classList.toggle("scrolled", window.scrollY > 25);
+      backTop.classList.toggle("show", window.scrollY > 500);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Reveal sections as they enter the viewport
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add("visible"));
+    }
+
+    // Close the mobile menu after selecting a section
+    document.querySelectorAll("#navContent .nav-link, #navContent .btn").forEach(link => {
+      link.addEventListener("click", () => {
+        const menu = document.getElementById("navContent");
+        if (menu.classList.contains("show")) {
+          bootstrap.Collapse.getOrCreateInstance(menu).hide();
+        }
+      });
+    });
+  </script>
 </body>
-
 </html>
