@@ -1,374 +1,324 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Arsalan Younis — Software Engineering Graduate, Networking Intern and CCNA Learner. Explore networking labs, projects and technical skills.">
-  <meta name="theme-color" content="#080d19">
-  <title>Arsalan Younis | Network & IT Portfolio</title>
-
-  <!-- Bootstrap 5 -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <!-- Google Font -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Arsalan Younis — Software Engineering Graduate, Networking Intern and CCNA Learner. Explore networking labs, technical skills and projects.">
+  <meta name="theme-color" content="#0b1220">
+  <title>Arsalan Younis | Networking & IT Portfolio</title>
   <style>
     :root {
-      --bg: #080d19;
-      --bg-soft: #0d1525;
-      --panel: rgba(17, 29, 49, .78);
-      --panel-solid: #111d31;
-      --text: #eef5ff;
-      --muted: #9aabc2;
-      --line: rgba(165, 190, 224, .13);
-      --cyan: #43d9f5;
-      --blue: #5c8dff;
-      --green: #68e0b2;
-      --radius: 22px;
-      --shadow: 0 24px 80px rgba(0,0,0,.28);
+      --bg: #0b1220;
+      --surface: #111c2e;
+      --surface-2: #16243a;
+      --text: #edf4ff;
+      --muted: #a9b8cc;
+      --line: rgba(180, 204, 235, .15);
+      --accent: #38bdf8;
+      --accent-2: #67e8f9;
+      --max: 1120px;
+      --radius: 18px;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
     body {
-      margin: 0; color: var(--text); background:
-        radial-gradient(ellipse at 15% 8%, rgba(34, 111, 173, .16), transparent 35%),
-        radial-gradient(ellipse at 88% 25%, rgba(79, 70, 229, .12), transparent 30%),
-        var(--bg);
-      font-family: "DM Sans", sans-serif; overflow-x: hidden;
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
     }
-    body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .15;
-      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: linear-gradient(to bottom, black, transparent 80%);
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 4px; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20; background: rgba(11,18,32,.88);
+      border-bottom: 1px solid var(--line); backdrop-filter: blur(16px);
     }
-    a { text-decoration: none; }
-    .text-gradient { background: linear-gradient(100deg, #f4fbff 8%, var(--cyan) 55%, #91a9ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .navbar {
-      background: rgba(8, 13, 25, .78); backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--line); transition: box-shadow .25s, background .25s;
+    .nav-wrap { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.15rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 25px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--muted); font-size: .92rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--accent-2); }
+    .menu-toggle { display: none; border: 1px solid var(--line); color: var(--text); background: var(--surface); border-radius: 10px; padding: 8px 12px; font-size: 1.1rem; }
+    .hero { padding: 104px 0 88px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(14,165,233,.16), transparent 68%);
+      top: -210px; right: -170px; pointer-events: none;
     }
-    .navbar.scrolled { box-shadow: 0 12px 40px rgba(0,0,0,.25); background: rgba(8,13,25,.94); }
-    .navbar-brand { color: var(--text); font: 700 1.25rem "Space Grotesk", sans-serif; letter-spacing: -.06em; }
-    .navbar-brand span { color: var(--cyan); }
-    .navbar .nav-link { color: #aebbd0; font-size: .91rem; font-weight: 600; padding: .7rem .85rem !important; transition: color .2s; }
-    .navbar .nav-link:hover, .navbar .nav-link.active { color: var(--cyan); }
-    .navbar-toggler { border-color: var(--line); box-shadow: none !important; }
-    .navbar-toggler-icon { filter: invert(1); }
-    .btn-glow {
-      color: #05111d; background: linear-gradient(110deg, var(--cyan), #91eaff);
-      border: 0; border-radius: 999px; padding: 12px 21px; font-weight: 800;
-      box-shadow: 0 8px 28px rgba(67,217,245,.18); transition: transform .2s, box-shadow .2s;
-    }
-    .btn-glow:hover { color: #05111d; transform: translateY(-3px); box-shadow: 0 12px 35px rgba(67,217,245,.3); }
-    .btn-outline-light-custom { border: 1px solid rgba(190,211,239,.24); color: var(--text); border-radius: 999px; padding: 11px 20px; font-weight: 700; }
-    .btn-outline-light-custom:hover { border-color: var(--cyan); color: var(--cyan); background: rgba(67,217,245,.06); }
-    .hero { min-height: 94vh; display: flex; align-items: center; padding: 135px 0 90px; position: relative; }
-    .hero-orb { position: absolute; border-radius: 50%; filter: blur(1px); pointer-events: none; }
-    .orb-one { width: 420px; height: 420px; right: -100px; top: 10%; background: radial-gradient(circle, rgba(34,211,238,.15), transparent 68%); }
-    .orb-two { width: 320px; height: 320px; left: -150px; bottom: 0; background: radial-gradient(circle, rgba(91,116,255,.13), transparent 70%); }
-    .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 8px 13px; border: 1px solid rgba(67,217,245,.2); background: rgba(67,217,245,.06); border-radius: 999px; color: #9beeff; font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
-    .eyebrow-dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; box-shadow: 0 0 0 5px rgba(104,224,178,.1); }
-    .hero h1 { font: 700 clamp(3rem, 7vw, 5.7rem)/1.02 "Space Grotesk", sans-serif; letter-spacing: -.075em; margin: 25px 0 18px; }
-    .hero-role { color: #d5e3f6; font-size: clamp(1.03rem, 2vw, 1.24rem); font-weight: 600; }
-    .hero-copy { color: var(--muted); font-size: 1.06rem; max-width: 650px; line-height: 1.85; margin: 19px 0 30px; }
-    .hero-socials a { display: inline-grid; place-items: center; width: 42px; height: 42px; color: #b7c8dd; border: 1px solid var(--line); border-radius: 50%; margin-right: 8px; transition: .2s; }
-    .hero-socials a:hover { color: var(--cyan); border-color: var(--cyan); transform: translateY(-3px); }
-    .profile-shell { max-width: 390px; margin: auto; position: relative; }
-    .profile-card { position: relative; padding: 30px; border: 1px solid rgba(151,190,228,.2); border-radius: 30px; background: linear-gradient(145deg, rgba(25,43,68,.9), rgba(10,19,34,.9)); box-shadow: var(--shadow); overflow: hidden; }
-    .profile-card::before { content: ""; position: absolute; width: 230px; height: 230px; right: -90px; top: -100px; border-radius: 50%; background: rgba(67,217,245,.12); filter: blur(3px); }
-    .profile-top { display: flex; justify-content: space-between; align-items: center; position: relative; }
-    .profile-monogram { width: 94px; height: 94px; display: grid; place-items: center; border-radius: 27px; color: #061521; font: 700 2rem "Space Grotesk", sans-serif; background: linear-gradient(135deg, #9af0ff, #4c9dff); box-shadow: 0 15px 40px rgba(67,217,245,.2); }
-    .mini-label { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; }
-    .profile-card h2 { font: 700 1.5rem "Space Grotesk", sans-serif; margin: 26px 0 4px; }
-    .profile-card p { color: var(--muted); margin: 0; }
-    .profile-divider { border-color: var(--line); margin: 24px 0; }
-    .profile-stat { display: flex; align-items: center; gap: 12px; margin: 13px 0; color: #dce8f8; font-size: .9rem; }
-    .profile-stat i { color: var(--cyan); font-size: 1.05rem; width: 20px; }
-    .floating-chip { position: absolute; z-index: 2; padding: 10px 14px; background: #152842; border: 1px solid rgba(67,217,245,.25); border-radius: 14px; color: #dff9ff; font-size: .8rem; font-weight: 700; box-shadow: 0 12px 30px rgba(0,0,0,.25); animation: float 5s ease-in-out infinite; }
-    .chip-a { top: 13%; left: -50px; } .chip-b { bottom: 12%; right: -38px; animation-delay: -2.5s; }
-    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-    .section { padding: 100px 0; position: relative; }
-    .section-alt { background: linear-gradient(180deg, transparent, rgba(17,29,49,.42), transparent); }
-    .section-kicker { color: var(--cyan); font-size: .78rem; font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
-    .section-title { font: 700 clamp(2.1rem, 4.5vw, 3.25rem)/1.12 "Space Grotesk", sans-serif; letter-spacing: -.06em; margin: 12px 0 14px; }
-    .section-lead { max-width: 700px; color: var(--muted); line-height: 1.85; }
-    .glass-card { height: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(145deg, rgba(19,34,56,.82), rgba(12,21,37,.78)); padding: 27px; transition: transform .25s, border-color .25s, box-shadow .25s; }
-    .glass-card:hover { transform: translateY(-7px); border-color: rgba(67,217,245,.38); box-shadow: 0 20px 50px rgba(0,0,0,.2); }
-    .icon-box { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: linear-gradient(145deg, rgba(67,217,245,.18), rgba(92,141,255,.12)); color: var(--cyan); font-size: 1.3rem; margin-bottom: 20px; }
-    .glass-card h3 { font: 700 1.15rem "Space Grotesk", sans-serif; margin-bottom: 10px; }
-    .glass-card p { color: var(--muted); font-size: .94rem; line-height: 1.8; margin-bottom: 0; }
-    .about-copy p { color: var(--muted); line-height: 1.9; }
-    .detail-list { border: 1px solid var(--line); background: rgba(17,29,49,.55); border-radius: var(--radius); padding: 22px 25px; }
-    .detail-row { display: flex; justify-content: space-between; gap: 15px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: .91rem; }
-    .detail-row:last-child { border: 0; }
-    .detail-row span:first-child { color: var(--muted); }
-    .detail-row span:last-child { text-align: right; font-weight: 700; }
-    .skill-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
-    .skill-tag { padding: 7px 12px; border: 1px solid rgba(67,217,245,.17); border-radius: 999px; background: rgba(67,217,245,.055); color: #c9f5ff; font-size: .78rem; font-weight: 600; }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; align-items: center; gap: 60px; position: relative; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--accent-2); font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 24px; height: 2px; background: var(--accent); }
+    h1 { font-size: clamp(2.7rem, 6vw, 4.7rem); line-height: 1.08; letter-spacing: -.055em; margin: 18px 0; }
+    h1 span { color: var(--accent); }
+    .hero-role { font-size: clamp(1.05rem, 2vw, 1.3rem); color: #d5e4f7; font-weight: 600; margin: 0 0 18px; }
+    .hero-copy { max-width: 650px; color: var(--muted); font-size: 1.04rem; margin: 0 0 30px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 19px; border-radius: 11px; font-weight: 700; font-size: .93rem; border: 1px solid transparent; transition: transform .2s, background .2s, border-color .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: #061321; }
+    .btn-primary:hover { background: #7dd3fc; }
+    .btn-secondary { border-color: var(--line); color: var(--text); background: rgba(255,255,255,.025); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .hero-card { background: linear-gradient(145deg, rgba(22,36,58,.96), rgba(14,25,42,.96)); border: 1px solid var(--line); border-radius: 26px; padding: 28px; box-shadow: 0 25px 70px rgba(0,0,0,.22); }
+    .avatar { width: 104px; height: 104px; border-radius: 26px; display: grid; place-items: center; font-size: 2.1rem; font-weight: 800; color: #062033; background: linear-gradient(135deg, var(--accent-2), var(--accent)); margin-bottom: 22px; }
+    .hero-card h2 { margin: 0 0 4px; font-size: 1.25rem; }
+    .hero-card p { color: var(--muted); margin: 0; font-size: .92rem; }
+    .status { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; color: #bbf7d0; font-size: .86rem; }
+    .status::before { content: ""; width: 8px; height: 8px; background: #4ade80; border-radius: 50%; box-shadow: 0 0 0 4px rgba(74,222,128,.12); }
+    section { padding: 82px 0; border-top: 1px solid var(--line); }
+    .section-heading { max-width: 680px; margin-bottom: 38px; }
+    .section-kicker { color: var(--accent); font-weight: 800; font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; }
+    h2.section-title { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -.045em; line-height: 1.15; margin: 9px 0 12px; }
+    .section-intro { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: start; }
+    .about-copy p { color: var(--muted); margin-top: 0; }
+    .info-panel, .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .info-panel { padding: 24px; }
+    .info-row { display: flex; justify-content: space-between; gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .info-row:last-child { border-bottom: 0; }
+    .info-row span:first-child { color: var(--muted); }
+    .info-row span:last-child { text-align: right; font-weight: 650; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { padding: 24px; transition: transform .2s, border-color .2s; }
+    .card:hover { transform: translateY(-4px); border-color: rgba(56,189,248,.5); }
+    .card-icon { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: rgba(56,189,248,.12); color: var(--accent-2); font-size: 1.2rem; margin-bottom: 17px; }
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; }
+    .card p { color: var(--muted); font-size: .93rem; margin: 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
+    .tag { padding: 5px 10px; border-radius: 999px; color: #c8eaff; background: rgba(56,189,248,.09); border: 1px solid rgba(56,189,248,.17); font-size: .76rem; }
     .project-card { display: flex; flex-direction: column; min-height: 100%; }
-    .project-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 21px; }
-    .project-number { color: rgba(156,181,213,.4); font: 700 1.7rem "Space Grotesk", sans-serif; }
-    .project-link { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 22px; color: var(--cyan); font-weight: 800; font-size: .88rem; }
-    .project-link:hover { color: #b3f5ff; }
-    .timeline { position: relative; padding-left: 25px; }
-    .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(var(--cyan), rgba(67,217,245,.05)); }
-    .timeline-item { position: relative; padding: 0 0 30px 25px; }
-    .timeline-item:last-child { padding-bottom: 0; }
-    .timeline-item::before { content: ""; position: absolute; left: -24px; top: 7px; width: 13px; height: 13px; border-radius: 50%; background: var(--cyan); border: 3px solid #102238; box-shadow: 0 0 0 4px rgba(67,217,245,.12); }
-    .timeline-date { color: var(--cyan); font-size: .82rem; font-weight: 800; letter-spacing: .04em; }
-    .timeline-item h3 { font: 700 1.15rem "Space Grotesk", sans-serif; margin: 7px 0; }
-    .timeline-item p { color: var(--muted); line-height: 1.8; margin: 0; }
-    .note-box { border-left: 3px solid var(--cyan); background: rgba(67,217,245,.06); border-radius: 0 14px 14px 0; color: var(--muted); padding: 16px 19px; font-size: .88rem; line-height: 1.75; }
-    .contact-wrap { position: relative; overflow: hidden; border: 1px solid rgba(67,217,245,.23); border-radius: 30px; padding: clamp(28px, 5vw, 55px); background: radial-gradient(circle at 90% 10%, rgba(67,217,245,.13), transparent 30%), linear-gradient(120deg, rgba(20,43,68,.95), rgba(12,22,39,.95)); box-shadow: var(--shadow); }
-    .contact-wrap h2 { font: 700 clamp(2rem, 4vw, 3rem) "Space Grotesk", sans-serif; letter-spacing: -.055em; }
-    .contact-wrap p { color: var(--muted); max-width: 570px; }
-    .social-btn { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 13px; padding: 12px 16px; color: var(--text); font-weight: 700; transition: .2s; }
-    .social-btn:hover { border-color: var(--cyan); color: var(--cyan); transform: translateY(-3px); }
-    footer { border-top: 1px solid var(--line); padding: 25px 0; color: #8294ad; font-size: .85rem; }
-    .back-top { position: fixed; right: 22px; bottom: 22px; z-index: 10; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: #061521; background: var(--cyan); box-shadow: 0 8px 25px rgba(67,217,245,.22); opacity: 0; visibility: hidden; transform: translateY(10px); transition: .25s; }
-    .back-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .delay-1 { transition-delay: .1s; } .delay-2 { transition-delay: .2s; } .delay-3 { transition-delay: .3s; }
-    @media (max-width: 991.98px) {
-      .hero { min-height: auto; padding-top: 125px; }
-      .profile-shell { margin-top: 25px; }
-      .chip-a { left: -15px; } .chip-b { right: -10px; }
-      .section { padding: 80px 0; }
+    .project-card .project-link { margin-top: auto; padding-top: 22px; color: var(--accent-2); font-size: .9rem; font-weight: 700; }
+    .timeline { display: grid; gap: 18px; }
+    .timeline-item { display: grid; grid-template-columns: 180px 1fr; gap: 28px; padding: 24px; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius); }
+    .timeline-date { color: var(--accent-2); font-weight: 700; font-size: .9rem; }
+    .timeline-item h3 { margin: 0 0 5px; font-size: 1.08rem; }
+    .timeline-item p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .cert-note { margin-top: 18px; padding: 17px 20px; border-left: 3px solid var(--accent); background: rgba(56,189,248,.07); color: var(--muted); border-radius: 0 12px 12px 0; font-size: .9rem; }
+    .contact-panel { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 34px; border: 1px solid rgba(56,189,248,.25); border-radius: 24px; background: linear-gradient(120deg, rgba(14,165,233,.12), rgba(17,28,46,.9) 58%); }
+    .contact-panel h2 { margin: 0 0 8px; font-size: clamp(1.7rem, 4vw, 2.4rem); letter-spacing: -.04em; }
+    .contact-panel p { margin: 0; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .87rem; }
+    .footer-wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a:hover { color: var(--accent-2); }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr .7fr; gap: 28px; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { gap: 15px; }
     }
-    @media (max-width: 575.98px) {
-      .hero { padding: 112px 0 65px; }
-      .hero h1 { font-size: clamp(2.75rem, 14vw, 4rem); }
-      .profile-card { padding: 24px; }
-      .floating-chip { font-size: .7rem; }
-      .chip-a { top: -18px; } .chip-b { bottom: -17px; }
-      .section { padding: 70px 0; }
-      .detail-row { flex-direction: column; gap: 3px; }
-      .detail-row span:last-child { text-align: left; }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 30px, var(--max)); }
+      .nav-wrap { min-height: 66px; flex-wrap: wrap; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0; padding: 0 0 14px; }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 10px 4px; }
+      .hero { padding: 72px 0 65px; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 35px; }
+      .hero-card { max-width: 420px; }
+      section { padding: 65px 0; }
+      .grid { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+      .contact-panel { align-items: flex-start; flex-direction: column; padding: 25px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-      .reveal { opacity: 1; transform: none; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
   </style>
 </head>
-<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-smooth-scroll="true" tabindex="0">
-
-  <nav id="mainNav" class="navbar navbar-expand-lg fixed-top">
-    <div class="container">
-      <a class="navbar-brand" href="#home">ARSALAN<span>.</span></a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent" aria-controls="navContent" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navContent">
-        <ul class="navbar-nav ms-auto align-items-lg-center">
-          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
-          <li class="nav-item ms-lg-2"><a class="btn btn-glow btn-sm mt-2 mt-lg-0" href="#contact">Let's Connect <i class="bi bi-arrow-up-right ms-1"></i></a></li>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Arsalan Younis home">ARSALAN<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" id="primary-navigation">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
-      </div>
+      </nav>
     </div>
-  </nav>
+  </header>
 
   <main>
-    <section id="home" class="hero">
-      <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
-      <div class="container position-relative">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-7">
-            <div class="eyebrow reveal"><span class="eyebrow-dot"></span> Networking &amp; IT Infrastructure</div>
-            <h1 class="reveal delay-1">Building my path in <span class="text-gradient">Network Engineering.</span></h1>
-            <p class="hero-role reveal delay-2">Arsalan Younis <span class="text-secondary">/</span> Software Engineering Graduate · Networking Intern · CCNA Learner</p>
-            <p class="hero-copy reveal delay-2">I’m developing practical skills in computer networking and IT infrastructure, backed by a software engineering foundation. I enjoy turning concepts into working labs, verifying configurations and documenting what I learn.</p>
-            <div class="d-flex flex-wrap gap-3 reveal delay-3">
-              <a class="btn btn-glow" href="#projects">Explore My Work <i class="bi bi-arrow-up-right ms-1"></i></a>
-              <a class="btn btn-outline-light-custom" href="#about">Discover My Journey</a>
-            </div>
-            <div class="hero-socials mt-4 reveal delay-3">
-              <a href="https://github.com/Arslan-07" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bi bi-github"></i></a>
-              <a href="https://www.linkedin.com/in/arsalan-younis/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-            </div>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Networking &amp; IT Infrastructure</div>
+          <h1>Hi, I'm <span>Arsalan Younis.</span></h1>
+          <p class="hero-role">Software Engineering Graduate&nbsp; | &nbsp;Networking Intern&nbsp; | &nbsp;CCNA Learner</p>
+          <p class="hero-copy">I am building my career in computer networking and IT infrastructure, with a foundation in software engineering. I enjoy learning how networks work, configuring practical labs, and documenting what I learn along the way.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">Explore My Work <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="#contact">Get in Touch</a>
           </div>
-          <div class="col-lg-5 reveal delay-2">
-            <div class="profile-shell">
-              <div class="floating-chip chip-a"><i class="bi bi-router me-1"></i> Network Labs</div>
-              <div class="floating-chip chip-b"><i class="bi bi-terminal me-1"></i> Learn · Configure · Verify</div>
-              <div class="profile-card">
-                <div class="profile-top">
-                  <div class="profile-monogram">AY</div>
-                  <span class="mini-label">Personal Portfolio<br>2026</span>
-                </div>
-                <h2>Arsalan Younis</h2>
-                <p>Network Engineering · IT Infrastructure</p>
-                <hr class="profile-divider">
-                <div class="profile-stat"><i class="bi bi-mortarboard"></i><span>BS Software Engineering</span></div>
-                <div class="profile-stat"><i class="bi bi-diagram-3"></i><span>Networking &amp; Cisco Labs</span></div>
-                <div class="profile-stat"><i class="bi bi-geo-alt"></i><span>Pakistan</span></div>
-                <div class="profile-stat"><i class="bi bi-code-slash"></i><span>Technology &amp; Continuous Learning</span></div>
-              </div>
-            </div>
+        </div>
+        <aside class="hero-card" aria-label="Profile summary">
+          <div class="avatar" aria-hidden="true">AY</div>
+          <h2>Arsalan Younis</h2>
+          <p>Networking &amp; IT Infrastructure</p>
+          <div class="status">Open to learning and professional opportunities</div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">About me</div>
+          <h2 class="section-title">A software engineering background, focused on networking.</h2>
+          <p class="section-intro">My goal is to grow into a skilled Network Engineer through structured learning, hands-on practice and real-world experience.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>I hold a Bachelor's degree in Software Engineering from the University of Kotli AJ&amp;K. My professional focus is now on computer networking, network infrastructure and IT operations.</p>
+            <p>I am strengthening my knowledge of networking fundamentals, IPv4 addressing, subnetting, switching, routing and network services. I use Cisco Packet Tracer to build and verify network topologies, practise configurations and document lab results.</p>
+            <p>I believe in learning by doing: understand the concept, configure it, verify the result, troubleshoot issues and document the work.</p>
+          </div>
+          <div class="info-panel">
+            <div class="info-row"><span>Education</span><span>BS Software Engineering</span></div>
+            <div class="info-row"><span>University</span><span>University of Kotli AJ&amp;K</span></div>
+            <div class="info-row"><span>Career focus</span><span>Network Engineering</span></div>
+            <div class="info-row"><span>Location</span><span>Pakistan</span></div>
+            <div class="info-row"><span>Learning focus</span><span>CCNA &amp; Practical Labs</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="about" class="section section-alt">
+    <section id="skills">
       <div class="container">
-        <div class="row g-5 align-items-center">
-          <div class="col-lg-6 reveal">
-            <div class="section-kicker">01 / About me</div>
-            <h2 class="section-title">From software engineering to <span class="text-gradient">networking.</span></h2>
-            <div class="about-copy">
-              <p>I hold a Bachelor's degree in Software Engineering from the University of Kotli AJ&amp;K. My professional direction is focused on computer networking, network infrastructure and IT operations.</p>
-              <p>I am strengthening my understanding of IPv4 addressing, subnetting, switching, routing, VLANs and network services. Through Cisco Packet Tracer, I build network topologies, practise configurations and document verification results.</p>
-              <p>My learning approach is practical and structured: understand the concept, configure it, verify the result, troubleshoot issues and document the outcome.</p>
-            </div>
-          </div>
-          <div class="col-lg-6 reveal delay-2">
-            <div class="detail-list">
-              <div class="detail-row"><span>Education</span><span>BS Software Engineering</span></div>
-              <div class="detail-row"><span>University</span><span>University of Kotli AJ&amp;K</span></div>
-              <div class="detail-row"><span>Current focus</span><span>Network Engineering</span></div>
-              <div class="detail-row"><span>Location</span><span>Pakistan</span></div>
-              <div class="detail-row"><span>Learning path</span><span>CCNA &amp; Practical Labs</span></div>
-              <div class="detail-row"><span>Core approach</span><span>Hands-on learning</span></div>
-            </div>
-          </div>
+        <div class="section-heading">
+          <div class="section-kicker">Technical skills</div>
+          <h2 class="section-title">Tools and technologies I'm working with.</h2>
+          <p class="section-intro">A growing skill set across networking, IT tools and software development.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">⌘</div>
+            <h3>Networking</h3>
+            <p>Developing practical understanding of core networking concepts and Cisco technologies.</p>
+            <div class="tags"><span class="tag">Networking Fundamentals</span><span class="tag">IPv4</span><span class="tag">Subnetting</span><span class="tag">Switching</span><span class="tag">Routing</span><span class="tag">VLANs</span></div>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">▤</div>
+            <h3>Network Tools</h3>
+            <p>Using simulation and documentation tools to practise, verify and present lab work.</p>
+            <div class="tags"><span class="tag">Cisco Packet Tracer</span><span class="tag">Wireshark</span><span class="tag">Draw.io</span><span class="tag">Git &amp; GitHub</span></div>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">⌨</div>
+            <h3>Software &amp; Web</h3>
+            <p>Academic and practical experience with web development and programming fundamentals.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Bootstrap</span><span class="tag">Python Basics</span><span class="tag">Django</span></div>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">▣</div>
+            <h3>Productivity</h3>
+            <p>Preparing technical notes, reports and presentations for learning and project documentation.</p>
+            <div class="tags"><span class="tag">MS Word</span><span class="tag">MS Excel</span><span class="tag">PowerPoint</span></div>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">◎</div>
+            <h3>Technical Practice</h3>
+            <p>Following a repeatable workflow to build confidence in network configuration and troubleshooting.</p>
+            <div class="tags"><span class="tag">Configure</span><span class="tag">Verify</span><span class="tag">Troubleshoot</span><span class="tag">Document</span></div>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">↗</div>
+            <h3>Professional Growth</h3>
+            <p>Continuously developing communication, technical documentation and problem-solving skills.</p>
+            <div class="tags"><span class="tag">Problem Solving</span><span class="tag">Self-Learning</span><span class="tag">Documentation</span></div>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="skills" class="section">
+    <section id="projects">
       <div class="container">
-        <div class="text-center mb-5 reveal">
-          <div class="section-kicker">02 / Technical toolkit</div>
-          <h2 class="section-title">Skills I'm <span class="text-gradient">building on.</span></h2>
-          <p class="section-lead mx-auto">A developing toolkit across networking, IT tools and software development. The focus is on building strong fundamentals through consistent practice.</p>
+        <div class="section-heading">
+          <div class="section-kicker">Selected projects</div>
+          <h2 class="section-title">Learning through practical work.</h2>
+          <p class="section-intro">A selection of my networking practice and software projects. Each project is a work in progress as I continue to improve and add documentation.</p>
         </div>
-        <div class="row g-4">
-          <div class="col-md-6 col-lg-4 reveal"><div class="glass-card">
-            <div class="icon-box"><i class="bi bi-diagram-3"></i></div><h3>Computer Networking</h3>
-            <p>Core networking concepts and Cisco technologies studied through theory and practical exercises.</p>
-            <div class="skill-tags"><span class="skill-tag">IPv4 Addressing</span><span class="skill-tag">Subnetting</span><span class="skill-tag">Switching</span><span class="skill-tag">Routing</span><span class="skill-tag">VLANs</span><span class="skill-tag">DHCP</span></div>
-          </div></div>
-          <div class="col-md-6 col-lg-4 reveal delay-1"><div class="glass-card">
-            <div class="icon-box"><i class="bi bi-hdd-network"></i></div><h3>Networking Tools</h3>
-            <p>Tools for designing, simulating, testing and documenting network practice.</p>
-            <div class="skill-tags"><span class="skill-tag">Cisco Packet Tracer</span><span class="skill-tag">Wireshark</span><span class="skill-tag">Draw.io</span><span class="skill-tag">GitHub</span></div>
-          </div></div>
-          <div class="col-md-6 col-lg-4 reveal delay-2"><div class="glass-card">
-            <div class="icon-box"><i class="bi bi-code-slash"></i></div><h3>Web &amp; Programming</h3>
-            <p>Software engineering foundation with academic and practice experience in web technologies.</p>
-            <div class="skill-tags"><span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span><span class="skill-tag">Bootstrap 5</span><span class="skill-tag">Python Basics</span><span class="skill-tag">Django</span></div>
-          </div></div>
-          <div class="col-md-6 col-lg-4 reveal"><div class="glass-card">
-            <div class="icon-box"><i class="bi bi-file-earmark-bar-graph"></i></div><h3>Documentation</h3>
-            <p>Creating structured notes, technical reports, diagrams and project documentation.</p>
-            <div class="skill-tags"><span class="skill-tag">MS Word</span><span class="skill-tag">Excel</span><span class="skill-tag">PowerPoint</span><span class="skill-tag">Technical Notes</span></div>
-          </div></div>
-          <div class="col-md-6 col-lg-4 reveal delay-1"><div class="glass-card">
-            <div class="icon-box"><i class="bi bi-tools"></i></div><h3>Lab Workflow</h3>
-            <p>A repeatable process for developing configuration confidence and troubleshooting habits.</p>
-            <div class="skill-tags"><span class="skill-tag">Plan</span><span class="skill-tag">Configure</span><span class="skill-tag">Verify</span><span class="skill-tag">Troubleshoot</span><span class="skill-tag">Document</span></div>
-          </div></div>
-          <div class="col-md-6 col-lg-4 reveal delay-2"><div class="glass-card">
-            <div class="icon-box"><i class="bi bi-lightbulb"></i></div><h3>Professional Skills</h3>
-            <p>Growing through curiosity, independent learning, structured problem-solving and collaboration.</p>
-            <div class="skill-tags"><span class="skill-tag">Problem Solving</span><span class="skill-tag">Self-Learning</span><span class="skill-tag">Research</span><span class="skill-tag">Teamwork</span></div>
-          </div></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="section section-alt">
-      <div class="container">
-        <div class="text-center mb-5 reveal">
-          <div class="section-kicker">03 / Selected work</div>
-          <h2 class="section-title">Practice, projects &amp; <span class="text-gradient">progress.</span></h2>
-          <p class="section-lead mx-auto">A selection of my practical networking labs and software engineering work. I continue to improve each project with clearer documentation and verification.</p>
-        </div>
-        <div class="row g-4">
-          <div class="col-lg-4 reveal"><article class="glass-card project-card">
-            <div class="project-top"><div class="icon-box mb-0"><i class="bi bi-router"></i></div><span class="project-number">01</span></div>
+        <div class="grid">
+          <article class="card project-card">
+            <div class="card-icon" aria-hidden="true">⇄</div>
             <h3>Packet Tracer Lab Portfolio</h3>
-            <p>A growing collection of Cisco Packet Tracer labs covering IPv4 addressing, subnetting, static routing, switching and VLAN configurations, supported by screenshots and notes.</p>
-            <div class="skill-tags"><span class="skill-tag">Cisco Packet Tracer</span><span class="skill-tag">Routing</span><span class="skill-tag">Switching</span></div>
-            <a class="project-link" href="https://github.com/Arslan-07/Packet-Tracer-Lab" target="_blank" rel="noopener noreferrer">Explore repository <i class="bi bi-arrow-up-right"></i></a>
-          </article></div>
-          <div class="col-lg-4 reveal delay-1"><article class="glass-card project-card">
-            <div class="project-top"><div class="icon-box mb-0"><i class="bi bi-window-stack"></i></div><span class="project-number">02</span></div>
+            <p>A growing collection of Cisco Packet Tracer labs covering addressing, subnetting, routing, switching and VLAN configurations, with verification screenshots and notes.</p>
+            <div class="tags"><span class="tag">Cisco Packet Tracer</span><span class="tag">IPv4</span><span class="tag">Routing</span><span class="tag">Switching</span></div>
+            <a class="project-link" href="https://github.com/Arslan-07/Packet-Tracer-Lab" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a>
+          </article>
+          <article class="card project-card">
+            <div class="card-icon" aria-hidden="true">⌘</div>
             <h3>XactMind — Frontend Practice</h3>
-            <p>A responsive software and AI company landing-page practice project built with HTML and Bootstrap, published through GitHub Pages.</p>
-            <div class="skill-tags"><span class="skill-tag">HTML5</span><span class="skill-tag">Bootstrap 5</span><span class="skill-tag">Responsive UI</span></div>
-            <a class="project-link" href="https://arslan-07.github.io/xactmind/" target="_blank" rel="noopener noreferrer">View live project <i class="bi bi-arrow-up-right"></i></a>
-          </article></div>
-          <div class="col-lg-4 reveal delay-2"><article class="glass-card project-card">
-            <div class="project-top"><div class="icon-box mb-0"><i class="bi bi-building-check"></i></div><span class="project-number">03</span></div>
+            <p>A responsive software and AI company landing-page practice project built with HTML and Bootstrap. Published using GitHub Pages.</p>
+            <div class="tags"><span class="tag">HTML5</span><span class="tag">Bootstrap 5</span><span class="tag">Responsive Design</span></div>
+            <a class="project-link" href="https://arslan-07.github.io/xactmind/" target="_blank" rel="noopener noreferrer">View live website ↗</a>
+          </article>
+          <article class="card project-card">
+            <div class="card-icon" aria-hidden="true">▥</div>
             <h3>House Construction Material Price Prediction</h3>
-            <p>Final-year software engineering project using Flask and machine learning to estimate material quantities and costs from user-provided building details.</p>
-            <div class="skill-tags"><span class="skill-tag">Python</span><span class="skill-tag">Flask</span><span class="skill-tag">Machine Learning</span></div>
-            <span class="project-link text-secondary">Academic project</span>
-          </article></div>
+            <p>A final-year software engineering project developed with Flask and machine learning to estimate construction material quantities and costs from user-provided building details.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Machine Learning</span></div>
+            <span class="project-link">Academic project</span>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="experience" class="section">
+    <section id="experience">
       <div class="container">
-        <div class="row g-5">
-          <div class="col-lg-5 reveal">
-            <div class="section-kicker">04 / Journey so far</div>
-            <h2 class="section-title">Learning with <span class="text-gradient">purpose.</span></h2>
-            <p class="section-lead">My education, training and current exposure are helping me build a foundation for a career in network engineering.</p>
-            <div class="note-box mt-4"><strong class="text-light">Certification note:</strong> CCNA training completion is different from earning Cisco's official CCNA 200-301 certification by passing the exam. I represent my training accurately.</div>
-          </div>
-          <div class="col-lg-7 reveal delay-1">
-            <div class="timeline">
-              <div class="timeline-item">
-                <div class="timeline-date">OCTOBER 2026 — PRESENT</div>
-                <h3>Networking / IT Department Intern</h3>
-                <p><strong class="text-light">FirstStep Communications</strong><br>Gaining exposure to an IT department environment while strengthening networking knowledge and observing professional workflows.</p>
-              </div>
-              <div class="timeline-item">
-                <div class="timeline-date">TRAINING COMPLETED</div>
-                <h3>CCNA Training</h3>
-                <p><strong class="text-light">Corvit Systems, Rawalpindi</strong><br>Completed CCNA training and continued independent study with structured theory and Cisco Packet Tracer practice.</p>
-              </div>
-              <div class="timeline-item">
-                <div class="timeline-date">2021 — 2025</div>
-                <h3>BS Software Engineering</h3>
-                <p><strong class="text-light">University of Kotli AJ&amp;K</strong><br>Completed undergraduate studies, including a final-year project on construction material price prediction.</p>
-              </div>
-            </div>
-          </div>
+        <div class="section-heading">
+          <div class="section-kicker">Experience &amp; learning</div>
+          <h2 class="section-title">Building knowledge through training and practice.</h2>
+          <p class="section-intro">My current professional learning journey in networking and IT infrastructure.</p>
         </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-date">October 2026 – Present</div>
+            <div>
+              <h3>Networking / IT Department Intern — FirstStep Communications</h3>
+              <p>Developing practical exposure to an IT department environment while strengthening networking knowledge and observing professional workflows.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">Training completed</div>
+            <div>
+              <h3>CCNA Training — Corvit Systems, Rawalpindi</h3>
+              <p>Completed CCNA training to build a foundation in Cisco networking concepts and configuration. Currently continuing independent study and practical lab work.</p>
+            </div>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-date">2021 – 2025</div>
+            <div>
+              <h3>BS Software Engineering — University of Kotli AJ&amp;K</h3>
+              <p>Completed undergraduate studies, including a final-year project focused on construction material price prediction.</p>
+            </div>
+          </article>
+        </div>
+        <div class="cert-note"><strong>Credential clarification:</strong> CCNA training completion is not the same as passing Cisco's official CCNA 200-301 certification exam. This portfolio describes the training accurately.</div>
       </div>
     </section>
 
-    <section id="contact" class="section section-alt">
+    <section id="contact">
       <div class="container">
-        <div class="contact-wrap reveal">
-          <div class="row align-items-center g-4">
-            <div class="col-lg-8">
-              <div class="section-kicker mb-3">05 / Get in touch</div>
-              <h2>Good connections build <span class="text-gradient">great networks.</span></h2>
-              <p>Interested in networking, IT infrastructure, technical learning or professional opportunities? Let's connect and exchange ideas.</p>
-            </div>
-            <div class="col-lg-4">
-              <div class="d-flex flex-wrap flex-lg-column gap-3 justify-content-lg-end">
-                <a class="social-btn" href="https://www.linkedin.com/in/arsalan-younis/" target="_blank" rel="noopener noreferrer"><i class="bi bi-linkedin fs-5"></i> Connect on LinkedIn <i class="bi bi-arrow-up-right ms-auto"></i></a>
-                <a class="social-btn" href="https://github.com/Arslan-07" target="_blank" rel="noopener noreferrer"><i class="bi bi-github fs-5"></i> Explore GitHub <i class="bi bi-arrow-up-right ms-auto"></i></a>
-              </div>
-            </div>
+        <div class="contact-panel">
+          <div>
+            <div class="section-kicker">Contact</div>
+            <h2>Let's connect and learn together.</h2>
+            <p>For professional networking, collaboration or opportunities, feel free to connect with me.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://www.linkedin.com/in/arsalan-younis/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="btn btn-secondary" href="https://github.com/Arslan-07" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </div>
         </div>
       </div>
@@ -376,55 +326,35 @@
   </main>
 
   <footer>
-    <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
-      <span>© <span id="currentYear">2026</span> Arsalan Younis. All rights reserved.</span>
-      <span>Designed with <span style="color:var(--cyan)">Bootstrap 5</span> · Built for continuous growth.</span>
+    <div class="container footer-wrap">
+      <span>© <span id="year">2026</span> Arsalan Younis. Built with HTML &amp; CSS.</span>
+      <div class="footer-links">
+        <a href="https://github.com/Arslan-07" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/arsalan-younis/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="#home">Back to top ↑</a>
+      </div>
     </div>
   </footer>
 
-  <a class="back-top" id="backTop" href="#home" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
-
-  <!-- Bootstrap 5 JavaScript -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    // Current year in footer
-    document.getElementById("currentYear").textContent = new Date().getFullYear();
+    const menuButton = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
 
-    // Navbar shadow and back-to-top visibility
-    const navbar = document.querySelector(".navbar");
-    const backTop = document.getElementById("backTop");
-    const onScroll = () => {
-      navbar.classList.toggle("scrolled", window.scrollY > 25);
-      backTop.classList.toggle("show", window.scrollY > 500);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.textContent = isOpen ? "✕" : "☰";
+    });
 
-    // Reveal sections as they enter the viewport
-    const revealItems = document.querySelectorAll(".reveal");
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      revealItems.forEach(item => observer.observe(item));
-    } else {
-      revealItems.forEach(item => item.classList.add("visible"));
-    }
-
-    // Close the mobile menu after selecting a section
-    document.querySelectorAll("#navContent .nav-link, #navContent .btn").forEach(link => {
+    navLinks.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
-        const menu = document.getElementById("navContent");
-        if (menu.classList.contains("show")) {
-          bootstrap.Collapse.getOrCreateInstance(menu).hide();
-        }
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰";
       });
     });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
