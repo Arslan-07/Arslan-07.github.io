@@ -108,16 +108,6 @@ An academic final-year project developed using Python, Flask, and machine learni
 
 ---
 
-## 📌 Future Improvements
-
-- Add downloadable professional CV
-- Add verified project screenshots and technical documentation
-- Improve accessibility and SEO
-- Add a functional contact form
-- Continue expanding networking project documentation
-
----
-
 ## 📄 License
 
 This project is maintained as my personal portfolio and frontend development practice.
